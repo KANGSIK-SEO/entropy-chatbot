@@ -1,12 +1,12 @@
-import os
 from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from openai import OpenAI
 from pydantic import BaseModel, Field
+
+from app.chatbot import create_answer
 
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
@@ -35,20 +35,7 @@ def health() -> dict[str, str]:
 
 @app.post("/api/chat", response_model=ChatResponse)
 def chat(request: ChatRequest) -> ChatResponse:
-    api_key = os.getenv("OPENAI_API_KEY", "").strip()
-    if not api_key:
-        return ChatResponse(
-            answer=f"연습 답변입니다. 말씀하신 내용은 ‘{request.message}’입니다."
-        )
-
     try:
-        client = OpenAI(api_key=api_key)
-        response = client.responses.create(
-            model=os.getenv("OPENAI_MODEL", "gpt-4.1-mini"),
-            instructions="친절하고 쉬운 한국어로 짧게 답하세요.",
-            input=request.message,
-        )
-        return ChatResponse(answer=response.output_text)
+        return ChatResponse(answer=create_answer(request.message))
     except Exception as exc:
         raise HTTPException(status_code=502, detail="AI 답변을 받지 못했습니다.") from exc
-
