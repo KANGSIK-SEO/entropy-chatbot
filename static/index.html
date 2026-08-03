@@ -9,17 +9,19 @@
 <body>
   <main class="chat">
     <h1>우리 팀 챗봇</h1>
-    <p class="hint">아래 칸에 질문을 쓰고 보내기를 누르세요.</p>
+    <div class="toolbar">
+      <p class="hint">아래 칸에 질문을 쓰고 보내기를 누르세요.</p>
+      <button id="clear" class="secondary" type="button">대화 지우기</button>
+    </div>
     <section id="messages" aria-live="polite"></section>
     <form id="chat-form">
       <label for="message">질문</label>
       <div class="input-row">
         <input id="message" maxlength="2000" autocomplete="off" required>
-        <button type="submit">보내기</button>
+        <button id="send" type="submit">보내기</button>
       </div>
     </form>
   </main>
   <script src="/static/app.js"></script>
 </body>
 </html>
-

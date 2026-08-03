@@ -1,7 +1,8 @@
 const form = document.querySelector("#chat-form");
 const input = document.querySelector("#message");
 const messages = document.querySelector("#messages");
-const button = form.querySelector("button");
+const button = document.querySelector("#send");
+const clearButton = document.querySelector("#clear");
 
 function addMessage(text, kind) {
   const item = document.createElement("div");
@@ -34,3 +35,7 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
+clearButton.addEventListener("click", () => {
+  messages.replaceChildren();
+  input.focus();
+});
