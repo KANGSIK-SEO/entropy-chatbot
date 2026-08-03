@@ -1,8 +1,19 @@
-# 세 사람이 만드는 FastAPI 챗봇
+# 아트가드 — 미술품 위조 위험 점검 서비스
 
-이 프로젝트는 세 GitHub 계정이 역할을 나누어 연습할 수 있는 작은 챗봇입니다.
+작품 사진과 출처 기록을 함께 분석해 위조 위험 신호, 분석 한계, 다음 확인 절차를
+제시하는 FastAPI 웹서비스입니다. 사진만으로 진품·가품을 확정하지 않으며 전문 감정을
+대체하지 않습니다.
 
-## 실행
+## 주요 기능
+
+- 작품 전체·서명·뒷면 등 사진 1~6장 업로드
+- 작가, 작품명, 제작 연도, 재료, 소장 이력 입력
+- `gpt-5.6-sol` 원본 해상도 이미지 분석
+- API 키가 없을 때 자료 완전성을 점검하는 연습 모드
+- 위험 점수와 관찰 근거, 한계, 권장 조치 보고서
+- 이미지 형식·개수·크기 검증과 자동 테스트
+
+## 로컬 실행
 
 ```bash
 python3 -m venv .venv
@@ -12,50 +23,18 @@ cp .env.example .env
 uvicorn app.main:app --reload
 ```
 
-브라우저에서 <http://127.0.0.1:8000>을 엽니다. API 키가 없어도 연습 답변으로 작동합니다.
+브라우저에서 <http://127.0.0.1:8000>을 엽니다. 실제 AI 분석을 사용하려면 `.env`의
+`OPENAI_API_KEY`에 본인의 키를 설정합니다. `.env`는 Git에 올리지 않습니다.
 
-## 세 계정의 역할
+## 3인 GitHub 협업
 
-- `kangsikseoul@icloud.com`: 메인테이너, 최종 검토와 병합
-- `toolofuture@outlook.com`: 챗봇 API와 AI 기능
-- `kstobit@naver.com`: 채팅 화면과 디자인
+- `KANGSIK-SEO`: 업로드 API, 보안 검증, 최종 병합
+- `toolofuture`: 멀티모달 위험 분석 엔진
+- `kangsik10`: 작품 등록 및 분석 보고서 UI
 
-## 계정별 GitHub 연결
+Discussion에서 설계를 합의하고 기능별 브랜치와 Pull Request로 작업합니다.
 
-GitHub 비밀번호를 `.env`에 넣지 않습니다. 다음 명령으로 계정별 SSH 키를 만듭니다.
+## 주의
 
-```bash
-./scripts/setup_git_accounts.sh
-```
-
-출력된 공개키를 각 GitHub 계정에서 `Settings > SSH and GPG keys > New SSH key`에 등록합니다.
-개인키(`.pub`이 없는 파일)는 누구에게도 보내지 않습니다.
-
-저장소를 만든 뒤 메인테이너 계정의 GitHub **사용자명**을 넣어 연결합니다.
-
-```bash
-git remote add origin git@github-maintainer:깃허브사용자명/chatbot-web.git
-git push -u origin main
-```
-
-나머지 두 계정은 GitHub 저장소의 `Settings > Collaborators`에서 초대합니다.
-
-초대할 때는 두 계정의 GitHub 사용자명만 필요합니다. 사용자명 입력용 파일은
-`config/git-accounts.example.env`이며, 이를 `config/git-accounts.env`로 복사해
-사용합니다. 비밀번호는 입력하지 않습니다.
-
-## 작업 브랜치
-
-```bash
-git switch -c feature/chat-api
-git switch -c feature/chatbot-logic
-git switch -c feature/chat-ui
-```
-
-세 사람이 실제로 동시에 작업할 때는 같은 폴더를 공유하지 말고 각자 저장소를 복제해서 사용합니다.
-
-## 보안
-
-- `.env`, API 키, 비밀번호는 Git에 올리지 않습니다.
-- GitHub는 Git 인증에 계정 비밀번호를 사용하지 않습니다.
-- 이미 화면이나 로그에 노출된 비밀번호는 즉시 변경합니다.
+결과는 교육·사전 점검용 정보입니다. 거래, 보험, 법적 판단에는 공인 감정사의 실물
+검토와 필요시 안료·섬유·자외선·적외선 검사를 병행해야 합니다.

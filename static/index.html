@@ -3,25 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>우리 팀 챗봇</title>
+  <meta name="description" content="작품 사진과 출처 기록을 바탕으로 위조 위험 신호를 점검하는 AI 서비스">
+  <title>아트가드 — 미술품 위조 위험 점검</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <main class="chat">
-    <h1>우리 팀 챗봇</h1>
-    <div class="toolbar">
-      <p class="hint">아래 칸에 질문을 쓰고 보내기를 누르세요.</p>
-      <button id="clear" class="secondary" type="button">대화 지우기</button>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">AI ARTWORK RISK REVIEW</p>
+      <h1>아트가드</h1>
+      <p class="lead">작품 사진과 소장 이력을 함께 살펴 위조 위험 신호와 다음 확인 절차를 알려드립니다.</p>
+      <p class="notice">이 결과는 정식 감정서가 아니며, 매매 결정 전 전문가의 실물 감정이 필요합니다.</p>
     </div>
-    <section id="messages" aria-live="polite"></section>
-    <form id="chat-form">
-      <label for="message">질문</label>
-      <div class="input-row">
-        <input id="message" maxlength="2000" autocomplete="off" required>
-        <button id="send" type="submit">보내기</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel" aria-labelledby="upload-title">
+      <div class="section-heading">
+        <span>1</span>
+        <div><h2 id="upload-title">작품 자료 등록</h2><p>아는 내용만 입력해도 됩니다.</p></div>
       </div>
-    </form>
+
+      <form id="artwork-form">
+        <div class="grid">
+          <label>작가명<input name="artist" maxlength="120" placeholder="예: 김환기"></label>
+          <label>작품명<input name="title" maxlength="200" placeholder="예: 무제"></label>
+          <label>제작 연도<input name="year" maxlength="40" placeholder="예: 1972 또는 미상"></label>
+          <label>재료<input name="medium" maxlength="120" placeholder="예: 캔버스에 유채"></label>
+        </div>
+        <label>구입처와 소장 이력
+          <textarea name="provenance" maxlength="3000" rows="4" placeholder="영수증, 보증서, 이전 소유자, 전시·경매 기록 등을 적어주세요."></textarea>
+        </label>
+        <label class="drop-zone" for="images">
+          <strong>작품 사진 선택</strong>
+          <span>전체·서명 확대·뒷면 사진을 권장합니다. 1~6장, 장당 10MB 이하</span>
+          <input id="images" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+        </label>
+        <div id="previews" class="previews" aria-live="polite"></div>
+        <button id="analyze" type="submit">위조 위험 점검하기</button>
+        <p id="status" class="status" role="status"></p>
+      </form>
+    </section>
+
+    <section id="result" class="panel result-panel hidden" aria-labelledby="result-title">
+      <div class="section-heading">
+        <span>2</span>
+        <div><h2 id="result-title">분석 보고서</h2><p id="model-used"></p></div>
+      </div>
+      <div class="score-card">
+        <div><small>위조 위험</small><strong id="risk-level">-</strong></div>
+        <div class="score"><strong id="risk-score">0</strong><span>/ 100</span></div>
+      </div>
+      <div class="meter"><span id="risk-meter"></span></div>
+      <p id="summary" class="summary"></p>
+
+      <h3>발견된 신호</h3>
+      <div id="evidence" class="evidence-list"></div>
+      <div class="two-columns">
+        <div><h3>분석의 한계</h3><ul id="limitations"></ul></div>
+        <div><h3>권장 조치</h3><ul id="actions"></ul></div>
+      </div>
+      <p class="professional">전문가 실물 검토가 필요한 분석입니다.</p>
+    </section>
   </main>
   <script src="/static/app.js"></script>
 </body>
 </html>
+
