@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>우리 팀 챗봇</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="chat">
+    <h1>우리 팀 챗봇</h1>
+    <p class="hint">아래 칸에 질문을 쓰고 보내기를 누르세요.</p>
+    <section id="messages" aria-live="polite"></section>
+    <form id="chat-form">
+      <label for="message">질문</label>
+      <div class="input-row">
+        <input id="message" maxlength="2000" autocomplete="off" required>
+        <button type="submit">보내기</button>
+      </div>
+    </form>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
