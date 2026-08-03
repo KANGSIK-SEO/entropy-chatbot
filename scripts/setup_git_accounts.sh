@@ -5,8 +5,8 @@ project_dir="${0:A:h:h}"
 ssh_dir="$HOME/.ssh"
 config_file="$ssh_dir/config"
 
-typeset -a aliases emails
-aliases=(github-maintainer github-chatbot github-ui)
+typeset -a account_aliases emails
+account_aliases=(github-maintainer github-chatbot github-ui)
 emails=(kangsikseoul@icloud.com toolofuture@outlook.com kstobit@naver.com)
 
 mkdir -p "$ssh_dir"
@@ -15,7 +15,7 @@ touch "$config_file"
 chmod 600 "$config_file"
 
 for index in {1..3}; do
-  alias_name="${aliases[$index]}"
+  alias_name="${account_aliases[$index]}"
   email="${emails[$index]}"
   key_file="$ssh_dir/id_ed25519_$alias_name"
 
@@ -41,10 +41,9 @@ git -C "$project_dir" config user.email "kangsikseoul@icloud.com"
 echo ""
 echo "완료: 아래 공개키를 각 GitHub 계정의 Settings > SSH keys에 등록하세요."
 for index in {1..3}; do
-  alias_name="${aliases[$index]}"
+  alias_name="${account_aliases[$index]}"
   email="${emails[$index]}"
   echo ""
   echo "[$email]"
   cat "$ssh_dir/id_ed25519_$alias_name.pub"
 done
-
